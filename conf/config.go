@@ -49,7 +49,7 @@ func EnvironmentComplete() {
 		var err error
 		BatchSize, err = strconv.Atoi(BatchSizeStr)
 		if err != nil {
-			fmt.Printf("failed reading envvar NGINX2SFX_BATCHSIZE, err: %s\n", err)
+			fmt.Printf("failed reading envvar NGINX2SFX_BATCH_SIZE, err: %s\n", err)
 			envComplete = false
 		}
 	}
@@ -57,7 +57,7 @@ func EnvironmentComplete() {
 		var err error
 		BatchInterval, err = strconv.ParseInt(BatchIntervalStr, 0, 0)
 		if err != nil {
-			fmt.Printf("failed reading envvar NGINX2SFX_BATCHINTERVAL, err: %s\n", err)
+			fmt.Printf("failed reading envvar NGINX2SFX_BATCH_INTERVAL, err: %s\n", err)
 			envComplete = false
 		}
 	}
@@ -104,7 +104,7 @@ func EnvironmentComplete() {
 	if !TokenInCredhub {
 		if SfxToken == "" {
 			envComplete = false
-			fmt.Println("missing envvar: NGINX2SFX_TOKEN, and also no \"sfxtoken \" credhub service instance bound")
+			fmt.Println("missing envvar: NGINX2SFX_TOKEN, and also no \"sfxtoken\" credhub service instance bound")
 		}
 	}
 
